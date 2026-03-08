@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GLASS MINI - سماعة بلوتوث مع إضاءة RGB</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Tajawal', sans-serif; }
+        body { background: #0a0a0a; }
+        .gradient-text { background: linear-gradient(135deg, #fbbf24, #f59e0b, #dc2626); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .glass { background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); }
+        .input-field { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); transition: all 0.3s; }
+        .input-field:focus { border-color: #fbbf24; box-shadow: 0 0 15px rgba(251,191,36,0.3); outline: none; }
+        .pulse-btn { animation: pulse-glow 2s infinite; }
+        @keyframes pulse-glow { 0%,100%{box-shadow:0 0 20px rgba(251,191,36,0.4)} 50%{box-shadow:0 0 40px rgba(251,191,36,0.7)} }
+        .floating { animation: float 4s ease-in-out infinite; }
+        @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-15px)} }
+        .rgb-glow { box-shadow: 0 0 60px rgba(251,191,36,0.3), 0 0 100px rgba(220,38,38,0.2); }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .delivery-option:checked + div { border-color: #fbbf24; background: rgba(251,191,36,0.1); }
+    </style>
+</head>
+<body class="text-white overflow-x-hidden">
+
+    <!-- Header -->
+    <header class="fixed top-0 w-full z-50 glass px-4 py-3">
+        <div class="max-w-lg mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-full bg-gradient-to-br from-amber-400 to-red-600 flex items-center justify-center text-sm">🎵</div>
+                <span class="font-bold text-lg">GLASS MINI</span>
+            </div>
+            <span class="text-xs bg-red-600 px-2 py-1 rounded-full animate-pulse">🔥 باقي 12 فقط</span>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="pt-20 pb-6 px-4 max-w-lg mx-auto">
+        <div class="text-center mb-4">
+            <span class="inline-block px-3 py-1 bg-amber-500/20 text-amber-400 text-xs rounded-full mb-3">✨ الإصدار المحدود</span>
+            <h1 class="text-3xl font-black leading-tight mb-2">سماعة <span class="gradient-text">GLASS MINI</span></h1>
+            <p class="text-gray-400 text-sm">صوت نقي + إضاءة RGB ساحرة + تصميم شفاف فاخر</p>
+        </div>
+        
+        <!-- Product Image -->
+        <div class="relative mb-4">
+            <div class="absolute inset-0 bg-gradient-to-t from-amber-500/30 to-transparent rounded-full blur-3xl"></div>
+            <img src="https://i.imgur.com/mlogsUY.jpg" 
+                 alt="GLASS MINI Speaker" 
+                 class="relative w-full max-w-sm mx-auto rounded-2xl floating rgb-glow">
+        </div>
+
+        <!-- Price & CTA -->
+        <div class="text-center mb-4">
+            <div class="flex justify-center items-center gap-3 mb-3">
+                <span class="text-gray-500 line-through text-lg">6,000 DA</span>
+                <span class="text-3xl font-black text-amber-400">3,960 DA</span>
+            </div>
+            <p class="text-amber-400 text-sm mb-3">🚚 توصيل سريع في يومين - الدفع عند الاستلام</p>
+            <a href="#order" class="inline-block w-full py-4 bg-gradient-to-r from-amber-500 to-red-600 rounded-xl font-bold text-lg pulse-btn">🛒 أطلب الآن</a>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="px-4 pb-6 max-w-lg mx-auto">
+        <div class="grid grid-cols-2 gap-3">
+            <div class="glass p-3 rounded-xl text-center">
+                <div class="text-2xl mb-1">🔊</div>
+                <div class="text-xs font-bold">صوت ستيريو 360°</div>
+                <div class="text-xs text-gray-400">تجربة سينمائية</div>
+            </div>
+            <div class="glass p-3 rounded-xl text-center">
+                <div class="text-2xl mb-1">🌈</div>
+                <div class="text-xs font-bold">إضاءة RGB ديناميكية</div>
+                <div class="text-xs text-gray-400">تتغير مع الموسيقى</div>
+            </div>
+            <div class="glass p-3 rounded-xl text-center">
+                <div class="text-2xl mb-1">🔋</div>
+                <div class="text-xs font-bold">2.5 ساعة تشغيل</div>
+                <div class="text-xs text-gray-400">بطارية تدوم طويلاً</div>
+            </div>
+            <div class="glass p-3 rounded-xl text-center">
+                <div class="text-2xl mb-1">📱</div>
+                <div class="text-xs font-bold">بلوتوث 5.3</div>
+                <div class="text-xs text-gray-400">اتصال فوري مستقر</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Form -->
+    <section id="order" class="px-4 pb-8 max-w-lg mx-auto">
+        <div class="glass rounded-2xl p-5 border-amber-500/30">
+            <h3 class="text-xl font-bold text-center mb-4">📝 سجل طلبك الآن</h3>
+            
+            <form id="orderForm" onsubmit="handleOrder(event)" class="space-y-4">
+                <!-- Name -->
+                <div>
+                    <label class="block text-xs text-gray-400 mb-1">الاسم الكامل *</label>
+                    <input type="text" required class="input-field w-full px-4 py-3 rounded-xl text-white" placeholder="مثال: أحمد بن علي">
+                </div>
+
+                <!-- Phone -->
+                <div>
+                    <label class="block text-xs text-gray-400 mb-1">رقم الهاتف *</label>
+                    <div class="relative">
+                        <span class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400">🇩🇿 +213</span>
+                        <input type="tel" id="phone" required class="input-field w-full pr-20 pl-4 py-3 rounded-xl text-white" placeholder="555 123 456">
+                    </div>
+                </div>
+
+                <!-- Wilaya - 58 options -->
+                <div>
+                    <label class="block text-xs text-gray-400 mb-1">الولاية *</label>
+                    <select id="wilaya" required class="input-field w-full px-4 py-3 rounded-xl text-white bg-gray-900" onchange="calculateTotal()">
+                        <option value="">اختر الولاية</option>
+                        <option value="1">01 - أدرار</option>
+                        <option value="2">02 - الشلف</option>
+                        <option value="3">03 - الأغواط</option>
+                        <option value="4">04 - أم البواقي</option>
+                        <option value="5">05 - باتنة</option>
+                        <option value="6">06 - بجاية</option>
+                        <option value="7">07 - بسكرة</option>
+                        <option value="8">08 - بشار</option>
+                        <option value="9">09 - البليدة</option>
+                        <option value="10">10 - البويرة</option>
+                        <option value="11">11 - تامنراست</option>
+                        <option value="12">12 - تبسة</option>
+                        <option value="13">13 - تلمسان</option>
+                        <option value="14">14 - تيارت</option>
+                        <option value="15">15 - تيزي وزو</option>
+                        <option value="16">16 - الجزائر</option>
+                        <option value="17">17 - الجلفة</option>
+                        <option value="18">18 - جيجل</option>
+                        <option value="19">19 - سطيف</option>
+                        <option value="20">20 - سعيدة</option>
+                        <option value="21">21 - سكيكدة</option>
+                        <option value="22">22 - سيدي بلعباس</option>
+                        <option value="23">23 - عنابة</option>
+                        <option value="24">24 - قالمة</option>
+                        <option value="25">25 - قسنطينة</option>
+                        <option value="26">26 - المدية</option>
+                        <option value="27">27 - مستغانم</option>
+                        <option value="28">28 - المسيلة</option>
+                        <option value="29">29 - معسكر</option>
+                        <option value="30">30 - ورقلة</option>
+                        <option value="31">31 - وهران</option>
+                        <option value="32">32 - البيض</option>
+                        <option value="33">33 - إليزي</option>
+                        <option value="34">34 - برج بوعريريج</option>
+                        <option value="35">35 - بومرداس</option>
+                        <option value="36">36 - الطارف</option>
+                        <option value="37">37 - تندوف</option>
+                        <option value="38">38 - تيسمسيلت</option>
+                        <option value="39">39 - الوادي</option>
+                        <option value="40">40 - خنشلة</option>
+                        <option value="41">41 - سوق أهراس</option>
+                        <option value="42">42 - تيبازة</option>
+                        <option value="43">43 - ميلة</option>
+                        <option value="44">44 - عين الدفلى</option>
+                        <option value="45">45 - النعامة</option>
+                        <option value="46">46 - عين تموشنت</option>
+                        <option value="47">47 - غرداية</option>
+                        <option value="48">48 - غليزان</option>
+                        <option value="49">49 - تيميمون</option>
+                        <option value="50">50 - برج باجي مختار</option>
+                        <option value="51">51 - أولاد جلال</option>
+                        <option value="52">52 - بني عباس</option>
+                        <option value="53">53 - عين صالح</option>
+                        <option value="54">54 - عين قزام</option>
+                        <option value="55">55 - تقرت</option>
+                        <option value="56">56 - جانت</option>
+                        <option value="57">57 - المغير</option>
+                        <option value="58">58 - المنيعة</option>
+                    </select>
+                </div>
+
+                <!-- Address -->
+                <div>
+                    <label class="block text-xs text-gray-400 mb-1">العنوان الكامل *</label>
+                    <textarea required rows="2" class="input-field w-full px-4 py-3 rounded-xl text-white resize-none" placeholder="البلدية، الحي، رقم المنزل أو العمارة..."></textarea>
+                </div>
+
+                <!-- Delivery Options -->
+                <div>
+                    <label class="block text-xs text-gray-400 mb-1">طريقة التوصيل *</label>
+                    <div class="space-y-2">
+                        <label class="cursor-pointer block">
+                            <input type="radio" name="delivery" value="home" checked class="sr-only delivery-option" onchange="calculateTotal()">
+                            <div class="p-3 rounded-xl border border-white/10 flex justify-between items-center transition-all">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xl">🏠</span>
+                                    <div>
+                                        <div class="font-bold text-sm">التوصيل للمنزل</div>
+                                        <div class="text-xs text-gray-400">يوصلك لباب الدار</div>
+                                    </div>
+                                </div>
+                                <span class="font-bold text-amber-400">700 DA</span>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer block">
+                            <input type="radio" name="delivery" value="office" class="sr-only delivery-option" onchange="calculateTotal()">
+                            <div class="p-3 rounded-xl border border-white/10 flex justify-between items-center transition-all">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xl">🏢</span>
+                                    <div>
+                                        <div class="font-bold text-sm">التوصيل للمكتب</div>
+                                        <div class="text-xs text-gray-400">تستلم من مكتب Yalidine</div>
+                                    </div>
+                                </div>
+                                <span class="font-bold text-green-400">550 DA</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Quantity -->
+                <div>
+                    <label class="block text-xs text-gray-400 mb-1">الكمية</label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="qty" value="1" checked class="sr-only peer" onchange="calculateTotal()">
+                            <div class="text-center py-3 rounded-xl border border-white/10 peer-checked:border-amber-500 peer-checked:bg-amber-500/20 transition-all">
+                                <div class="font-bold">1</div>
+                                <div class="text-xs">3,960 DA</div>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="qty" value="2" class="sr-only peer" onchange="calculateTotal()">
+                            <div class="text-center py-3 rounded-xl border border-white/10 peer-checked:border-amber-500 peer-checked:bg-amber-500/20 transition-all relative">
+                                <span class="absolute -top-2 left-1/2 -translate-x-1/2 bg-green-600 text-xs px-2 rounded-full">وفر 500DA</span>
+                                <div class="font-bold">2</div>
+                                <div class="text-xs">7,420 DA</div>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="qty" value="3" class="sr-only peer" onchange="calculateTotal()">
+                            <div class="text-center py-3 rounded-xl border border-white/10 peer-checked:border-amber-500 peer-checked:bg-amber-500/20 transition-all relative">
+                                <span class="absolute -top-2 left-1/2 -translate-x-1/2 bg-red-600 text-xs px-2 rounded-full">أفضل عرض</span>
+                                <div class="font-bold">3</div>
+                                <div class="text-xs">10,880 DA</div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Total -->
+                <div class="glass rounded-xl p-4 text-center">
+                    <div class="text-sm text-gray-400 mb-1">المجموع الكلي</div>
+                    <div class="text-2xl font-black text-amber-400" id="totalPrice">4,660 DA</div>
+                    <div class="text-xs text-gray-500 mt-1">(المنتج + التوصيل)</div>
+                </div>
+
+                <button type="submit" id="submitBtn" class="w-full py-4 bg-gradient-to-r from-green-600 to-green-500 rounded-xl font-bold text-lg pulse-btn">
+                    ✅ تأكيد الطلب - الدفع عند الاستلام
+                </button>
+            </form>
+
+            <!-- Success -->
+            <div id="successMsg" class="hidden text-center py-8">
+                <div class="w-20 h-20 rounded-full bg-green-500 flex items-center justify-center mx-auto mb-4 text-4xl">🎉</div>
+                <h4 class="text-xl font-bold mb-2">تم استلام طلبك!</h4>
+                <p class="text-gray-400 mb-4">راح نتواصلو معاك في أقرب وقت</p>
+                <button onclick="resetForm()" class="text-amber-400 text-sm underline">طلب آخر</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center pb-24 text-xs text-gray-500">
+        <p>© 2025 GLASS MINI Algeria</p>
+        <p class="mt-1">توصيل لجميع الولايات الـ 58 🚚</p>
+    </footer>
+
+    <!-- Fixed CTA -->
+    <div class="fixed bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black to-transparent md:hidden">
+        <a href="#order" class="block w-full py-3 bg-amber-500 rounded-xl font-bold text-center text-black">أطلب الآن</a>
+    </div>
+
+    <script>
+        document.getElementById('phone').addEventListener('input', function(e) {
+            let val = e.target.value.replace(/\D/g, '').substring(0,9);
+            if(val.length > 4) val = val.substring(0,3) + ' ' + val.substring(3);
+            if(val.length > 7) val = val.substring(0,7) + ' ' + val.substring(7);
+            e.target.value = val;
+        });
+
+        function calculateTotal() {
+            const qty = parseInt(document.querySelector('input[name="qty"]:checked').value);
+            const delivery = document.querySelector('input[name="delivery"]:checked').value;
+            const deliveryCost = delivery === 'home' ? 700 : 550;
+            const productPrices = {1: 3960, 2: 7420, 3: 10880};
+            const productPrice = productPrices[qty];
+            const total = productPrice + deliveryCost;
+            document.getElementById('totalPrice').textContent = total.toLocaleString() + ' DA';
+        }
+
+        function handleOrder(e) {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            btn.innerHTML = '⏳ جاري الإرسال...';
+            btn.disabled = true;
+            setTimeout(() => {
+                document.getElementById('orderForm').classList.add('hidden');
+                document.getElementById('successMsg').classList.remove('hidden');
+            }, 1500);
+        }
+
+        function resetForm() {
+            document.getElementById('orderForm').reset();
+            document.getElementById('orderForm').classList.remove('hidden');
+            document.getElementById('successMsg').classList.add('hidden');
+            document.getElementById('submitBtn').innerHTML = '✅ تأكيد الطلب - الدفع عند الاستلام';
+            document.getElementById('submitBtn').disabled = false;
+            calculateTotal();
+        }
+        calculateTotal();
+    </script>
+</body>
+</html>
